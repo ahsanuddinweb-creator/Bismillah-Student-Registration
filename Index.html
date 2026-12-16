@@ -94,7 +94,9 @@ $("studentForm").addEventListener("submit",e=>{
   const id=$("editId").value, data=formData();
   const fn=id?"updateStudent":"createStudent", args=id?[sessionToken,id,data]:[sessionToken,data];
   callServer(fn,args,result=>{
-    message("formMsg",id?"তথ্য সংশোধন করা হয়েছে।":"Registration সম্পন্ন। ID: "+result.registrationId,"success");
+    const saved={...data,id:id||result.registrationId};
+    if(!id){message("formMsg","Registration সফলভাবে সম্পন্ন হয়েছে। Registration ID: "+result.registrationId,"success");showPrintAction(saved);}
+    else message("formMsg","শিক্ষার্থীর তথ্য সংশোধন করা হয়েছে।","success");
     resetForm();loadStudents();$("saveBtn").disabled=false;
   },err=>{message("formMsg",err,"error");$("saveBtn").disabled=false;});
 });
@@ -108,8 +110,38 @@ function renderRows(){
  if(!students.length){const tr=document.createElement("tr"),td=cell("কোনো শিক্ষার্থী পাওয়া যায়নি");td.colSpan=6;tr.append(td);body.append(tr);return;}
  students.forEach(s=>{
   const tr=document.createElement("tr");tr.append(cell(s.id),cell(s.name),cell(s.phone),cell(s.course),cell(s.status));
-  const td=document.createElement("td"),btn=document.createElement("button");btn.textContent="Edit";btn.className="secondary";btn.type="button";btn.addEventListener("click",()=>editStudent(s));td.append(btn);tr.append(td);body.append(tr);
+  const td=document.createElement("td"),printBtn=document.createElement("button"),btn=document.createElement("button");
+  printBtn.textContent="Print";printBtn.className="secondary";printBtn.type="button";printBtn.style.marginRight="6px";printBtn.addEventListener("click",()=>printRegistration(s));
+  btn.textContent="Edit";btn.className="secondary";btn.type="button";btn.addEventListener("click",()=>editStudent(s));td.append(printBtn,btn);tr.append(td);body.append(tr);
  });
+}
+function showPrintAction(student){
+ const box=$("formMsg"),btn=document.createElement("button");
+ btn.type="button";btn.textContent="🖨 Registration Form প্রিন্ট করুন";btn.style.marginTop="10px";
+ btn.addEventListener("click",()=>printRegistration(student));box.appendChild(document.createElement("br"));box.appendChild(btn);
+}
+function escapeHtml(value){
+ return String(value||"—").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function printRegistration(s){
+ const date=new Date().toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
+ const fields=[["শিক্ষার্থীর নাম",s.name],["পিতা/অভিভাবকের নাম",s.guardian],["মোবাইল নম্বর",s.phone],["শিক্ষাগত যোগ্যতা",s.education],["কোর্সের নাম",s.course],["কোর্সের মেয়াদ",s.duration],["ঠিকানা",s.address],["অতিরিক্ত নোট",s.notes]];
+ const rows=fields.map(x=>"<tr><th>"+escapeHtml(x[0])+"</th><td>"+escapeHtml(x[1])+"</td></tr>").join("");
+ const w=window.open("","_blank","width=850,height=900");
+ if(!w){message("formMsg","প্রিন্ট উইন্ডো ব্লক হয়েছে। Browser-এর pop-up অনুমতি দিন।","error");return;}
+ const html='<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Student Registration Form</title><style>'+
+ '*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#183b36;margin:0;padding:28px;background:#fff}.sheet{max-width:760px;margin:auto;border:2px solid #0f766e;padding:26px 30px}'+
+ '.head{text-align:center;border-bottom:2px solid #0f766e;padding-bottom:15px;margin-bottom:18px}.brand{font-size:25px;font-weight:800;color:#075e56}.sub{font-size:13px;margin:5px 0}h2{font-size:20px;margin:16px 0 8px;color:#075e56}'+
+ '.meta{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#eef7f4;padding:12px 14px;margin:16px 0}.id{font-size:17px;font-weight:800;color:#075e56;word-break:break-word}table{width:100%;border-collapse:collapse;margin-top:12px}'+
+ 'th,td{border:1px solid #cbdcd7;padding:11px 12px;text-align:left;font-size:14px;vertical-align:top}th{width:34%;background:#f2f8f6;color:#31564e}.note{font-size:12px;color:#526b64;line-height:1.7;margin-top:18px}'+
+ '.sign{display:flex;justify-content:space-between;margin-top:58px;gap:35px}.sign div{width:42%;border-top:1px solid #455b55;text-align:center;padding-top:8px;font-size:13px}.footer{text-align:center;font-size:11px;color:#60766f;border-top:1px dashed #b7cbc4;margin-top:24px;padding-top:12px}'+
+ '@page{size:A4;margin:14mm}@media print{body{padding:0}.sheet{border:1.5px solid #0f766e}}</style></head><body><main class="sheet">'+
+ '<header class="head"><div class="brand">BISMILLAH COMPUTER</div><div class="sub">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal</div><div class="sub">মোবাইল: 01730-169444</div></header>'+
+ '<h2 style="text-align:center">শিক্ষার্থী ভর্তি / Registration Form</h2><div class="meta"><div><div style="font-size:11px;color:#56716a">REGISTRATION NUMBER</div><div class="id">'+escapeHtml(s.id)+'</div></div><div style="text-align:right"><div style="font-size:11px;color:#56716a">তারিখ</div><strong>'+escapeHtml(date)+'</strong></div></div>'+
+ '<table><tbody>'+rows+'</tbody></table><p class="note">ঘোষণা: উপরে প্রদত্ত তথ্য আমার জানা মতে সঠিক। প্রতিষ্ঠানের নিয়ম-কানুন মেনে চলতে সম্মত আছি। ভর্তি সংক্রান্ত প্রয়োজনে Registration Number উল্লেখ করতে হবে।</p>'+
+ '<div class="sign"><div>শিক্ষার্থীর স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর ও সিল</div></div><div class="footer">BISMILLAH COMPUTER · Student Registration Record · সংরক্ষণের জন্য প্রিন্ট কপি</div></main>'+
+ '<script>window.onload=function(){window.focus();window.print();};<\/script></body></html>';
+ w.document.open();w.document.write(html);w.document.close();
 }
 function editStudent(s){
  $("editId").value=s.id;$("name").value=s.name;$("guardian").value=s.guardian;$("phone").value=s.phone;$("education").value=s.education;$("course").value=s.course;$("duration").value=s.duration;$("address").value=s.address;$("notes").value=s.notes;$("status").value=s.status||"Pending";
