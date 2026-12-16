@@ -15,11 +15,14 @@ This project is independent from the Certificate System and must use a new Googl
 2. Copy `Code.gs` from this repository into the Apps Script editor.
 3. Add an HTML file named **Index** and copy `Index.html` into it.
 4. Run `setupSystem()` once and approve the requested Google permissions. This creates a new spreadsheet named **Bismillah Computer Student Database**. It does not access the Certificate System spreadsheet.
-5. Open **Project Settings → Script properties → Add script property**:
+5. Copy `TrainingManagement.gs` into the same Apps Script project. Deploying a new version will add the Training Management backend.
+6. Add an HTML file named **Training** and copy `Training.html` into it. The training admin page will open at the same Web App URL with `?page=training`.
+7. After admin login, click **Setup Sheets** once. It creates attendance, 90-day course plan, 30-day optional AI plan, weekly/monthly/final exam, AI assessment, settings, dashboard and result tabs inside the Student Database. Existing student rows remain in place.
+8. Open **Project Settings → Script properties → Add script property**:
    - Property: `ADMIN_PASSWORD`
    - Value: set your chosen admin password privately.
    Never commit the password to this public repository.
-6. Deploy → New deployment → Web app:
+9. Deploy → New deployment → Web app:
    - Execute as: **Me**
    - Who has access: **Anyone**
 7. Open the generated Web app URL. The login screen is for the admin only.

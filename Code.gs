@@ -56,9 +56,11 @@ function setupSystem() {
   return ss.getUrl();
 }
 
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile("Index")
-    .setTitle("Bismillah Computer | Student Registration")
+function doGet(e) {
+  const page = e && e.parameter && e.parameter.page === "training" ? "Training" : "Index";
+  const title = page === "Training" ? "Bismillah Computer | Training Management" : "Bismillah Computer | Student Registration";
+  return HtmlService.createHtmlOutputFromFile(page)
+    .setTitle(title)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
