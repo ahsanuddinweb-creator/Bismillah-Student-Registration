@@ -7,6 +7,7 @@ const TRAINING = {
   sheets: {
     attendance: "Daily Attendance",
     course: "Course Plan",
+    aiPlan: "AI Class Plan",
     weekly: "Weekly Exam",
     monthly: "Monthly Exam",
     final: "Final Exam",
@@ -41,6 +42,7 @@ function setupTrainingManagement_() {
   const definitions = [
     [TRAINING.sheets.attendance, TRAINING.attendanceHeaders],
     [TRAINING.sheets.course, TRAINING.courseHeaders],
+    [TRAINING.sheets.aiPlan, TRAINING.courseHeaders],
     [TRAINING.sheets.weekly, TRAINING.examHeaders],
     [TRAINING.sheets.monthly, TRAINING.examHeaders],
     [TRAINING.sheets.final, TRAINING.examHeaders],
@@ -85,6 +87,12 @@ function setupTrainingManagement_() {
     const rows = [];
     for (let d=1; d<=90; d++) rows.push([d,"","MAIN","","","","","No",""]);
     course.getRange(2,1,rows.length,TRAINING.courseHeaders.length).setValues(rows);
+  }
+  const aiPlan = ss.getSheetByName(TRAINING.sheets.aiPlan);
+  if (aiPlan.getLastRow() < 2) {
+    const rows = [];
+    for (let d=91; d<=120; d++) rows.push([d,"","AI","","","","","No",""]);
+    aiPlan.getRange(2,1,rows.length,TRAINING.courseHeaders.length).setValues(rows);
   }
   refreshTrainingResults_();
   return {success:true, spreadsheetUrl:ss.getUrl(), sheets:definitions.map(x=>x[0])};
