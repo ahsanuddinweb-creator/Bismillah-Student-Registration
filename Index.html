@@ -50,14 +50,29 @@
       <div class="section-head"><div class="section-icon">＋</div><div><p class="eyebrow">STUDENT ENTRY</p><h2 id="formTitle">নতুন Student Registration</h2><p>শিক্ষার্থীর সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন। (*) চিহ্নিত ঘরগুলো আবশ্যক।</p></div></div>
       <form id="studentForm" class="grid">
         <input id="editId" type="hidden">
-        <div><label for="name">শিক্ষার্থীর নাম *</label><input id="name" maxlength="100" required></div>
-        <div><label for="guardian">পিতা/অভিভাবকের নাম</label><input id="guardian" maxlength="100"></div>
-        <div><label for="phone">মোবাইল নম্বর *</label><input id="phone" maxlength="30" required inputmode="tel"></div>
-        <div><label for="education">শিক্ষাগত যোগ্যতা</label><input id="education" maxlength="100"></div>
-        <div><label for="course">কোর্স *</label><select id="course" required><option value="">কোর্স নির্বাচন করুন</option><option>Basic Computer</option><option>Office Application</option><option>Basic Computer & Office Application</option><option>AI Productivity Tools</option><option>Other</option></select></div>
+        <div class="full"><p class="eyebrow">01 · PERSONAL INFORMATION</p></div>
+        <div><label for="name">শিক্ষার্থীর পূর্ণ নাম *</label><input id="name" maxlength="100" required></div>
+        <div><label for="dob">জন্ম তারিখ</label><input id="dob" type="date"></div>
+        <div><label for="gender">লিঙ্গ</label><select id="gender"><option value="">নির্বাচন করুন</option><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option></select></div>
+        <div><label for="birthRegNo">জন্ম নিবন্ধন নম্বর</label><input id="birthRegNo" maxlength="30" inputmode="numeric" placeholder="১৭ ডিজিটের নম্বর (যদি থাকে)"></div>
+        <div><label for="nationality">জাতীয়তা</label><input id="nationality" maxlength="50" value="বাংলাদেশি"></div>
+        <div><label for="email">ই-মেইল (যদি থাকে)</label><input id="email" type="email" maxlength="120"></div>
+        <div class="full"><p class="eyebrow">02 · FAMILY INFORMATION</p></div>
+        <div><label for="guardian">পিতার/অভিভাবকের নাম</label><input id="guardian" maxlength="100"></div>
+        <div><label for="mother">মাতার নাম</label><input id="mother" maxlength="100"></div>
+        <div><label for="phone">শিক্ষার্থীর মোবাইল নম্বর *</label><input id="phone" maxlength="30" required inputmode="tel"></div>
+        <div><label for="guardianPhone">অভিভাবকের মোবাইল নম্বর</label><input id="guardianPhone" maxlength="30" inputmode="tel"></div>
+        <div><label for="education">সর্বশেষ শিক্ষাগত যোগ্যতা</label><input id="education" maxlength="100"></div>
+        <div><label for="occupation">পেশা (ঐচ্ছিক)</label><input id="occupation" maxlength="80"></div>
+        <div class="full"><p class="eyebrow">03 · ADDRESS DETAILS</p></div>
+        <div class="full"><label for="address">বর্তমান ঠিকানা</label><input id="address" maxlength="300" placeholder="গ্রাম/মহল্লা, ডাকঘর, উপজেলা, জেলা"></div>
+        <div class="full"><label for="permanentAddress">স্থায়ী ঠিকানা</label><input id="permanentAddress" maxlength="300"></div>
+        <div class="full"><p class="eyebrow">04 · COURSE & ADMISSION</p></div>
+        <div><label for="course">ভর্তিকৃত কোর্স *</label><select id="course" required><option value="">কোর্স নির্বাচন করুন</option><option>Basic Computer</option><option>Office Application</option><option>Basic Computer & Office Application</option><option>AI Productivity Tools</option><option>Other</option></select></div>
         <div><label for="duration">কোর্সের মেয়াদ</label><input id="duration" placeholder="যেমন: ৩ মাস" maxlength="50"></div>
-        <div class="full"><label for="address">ঠিকানা</label><input id="address" maxlength="300"></div>
-        <div class="full"><label for="notes">অতিরিক্ত নোট</label><textarea id="notes" maxlength="500"></textarea></div>
+        <div><label for="admissionDate">ভর্তির তারিখ</label><input id="admissionDate" type="date"></div>
+        <div><label for="emergencyPhone">জরুরি যোগাযোগ নম্বর</label><input id="emergencyPhone" maxlength="30" inputmode="tel"></div>
+        <div class="full"><label for="notes">অতিরিক্ত তথ্য / নোট</label><textarea id="notes" maxlength="500"></textarea></div>
         <div id="statusWrap" class="hidden"><label for="status">ভর্তির অবস্থা</label><select id="status"><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
         <div class="full bar form-actions"><button id="saveBtn" type="submit">✓ Registration সংরক্ষণ করুন</button><button type="button" class="secondary hidden" id="cancelEdit">Edit বাতিল</button></div>
       </form>
@@ -88,7 +103,7 @@ $("logoutBtn").addEventListener("click",()=>{
   const token=sessionToken;sessionToken="";$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");
   callServer("logout",[token],()=>{},()=>{});
 });
-function formData(){return {name:$("name").value,guardian:$("guardian").value,phone:$("phone").value,education:$("education").value,course:$("course").value,duration:$("duration").value,address:$("address").value,notes:$("notes").value,status:$("status").value};}
+function formData(){return {name:$("name").value,dob:$("dob").value,gender:$("gender").value,birthRegNo:$("birthRegNo").value,nationality:$("nationality").value,email:$("email").value,guardian:$("guardian").value,mother:$("mother").value,phone:$("phone").value,guardianPhone:$("guardianPhone").value,education:$("education").value,occupation:$("occupation").value,address:$("address").value,permanentAddress:$("permanentAddress").value,course:$("course").value,duration:$("duration").value,admissionDate:$("admissionDate").value,emergencyPhone:$("emergencyPhone").value,notes:$("notes").value,status:$("status").value};}
 $("studentForm").addEventListener("submit",e=>{
   e.preventDefault();$("saveBtn").disabled=true;
   const id=$("editId").value, data=formData();
@@ -125,7 +140,7 @@ function escapeHtml(value){
 }
 function printRegistration(s){
  const date=new Date().toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
- const fields=[["শিক্ষার্থীর নাম",s.name],["পিতা/অভিভাবকের নাম",s.guardian],["মোবাইল নম্বর",s.phone],["শিক্ষাগত যোগ্যতা",s.education],["কোর্সের নাম",s.course],["কোর্সের মেয়াদ",s.duration],["ঠিকানা",s.address],["অতিরিক্ত নোট",s.notes]];
+ const fields=[["শিক্ষার্থীর পূর্ণ নাম",s.name],["জন্ম তারিখ",s.dob],["লিঙ্গ",s.gender],["জন্ম নিবন্ধন নম্বর",s.birthRegNo],["জাতীয়তা",s.nationality],["ই-মেইল",s.email],["পিতার/অভিভাবকের নাম",s.guardian],["মাতার নাম",s.mother],["শিক্ষার্থীর মোবাইল",s.phone],["অভিভাবকের মোবাইল",s.guardianPhone],["শিক্ষাগত যোগ্যতা",s.education],["পেশা",s.occupation],["বর্তমান ঠিকানা",s.address],["স্থায়ী ঠিকানা",s.permanentAddress],["কোর্সের নাম",s.course],["কোর্সের মেয়াদ",s.duration],["ভর্তির তারিখ",s.admissionDate],["জরুরি যোগাযোগ",s.emergencyPhone],["অতিরিক্ত নোট",s.notes]];
  const rows=fields.map(x=>"<tr><th>"+escapeHtml(x[0])+"</th><td>"+escapeHtml(x[1])+"</td></tr>").join("");
  const w=window.open("","_blank","width=850,height=900");
  if(!w){message("formMsg","প্রিন্ট উইন্ডো ব্লক হয়েছে। Browser-এর pop-up অনুমতি দিন।","error");return;}
@@ -144,7 +159,7 @@ function printRegistration(s){
  w.document.open();w.document.write(html);w.document.close();
 }
 function editStudent(s){
- $("editId").value=s.id;$("name").value=s.name;$("guardian").value=s.guardian;$("phone").value=s.phone;$("education").value=s.education;$("course").value=s.course;$("duration").value=s.duration;$("address").value=s.address;$("notes").value=s.notes;$("status").value=s.status||"Pending";
+ $("editId").value=s.id;["name","dob","gender","birthRegNo","nationality","email","guardian","mother","phone","guardianPhone","education","occupation","address","permanentAddress","course","duration","admissionDate","emergencyPhone","notes"].forEach(k=>$(k).value=s[k]||"");$("status").value=s.status||"Pending";
  $("formTitle").textContent="Student তথ্য সংশোধন";$("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";$("cancelEdit").classList.remove("hidden");$("statusWrap").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
