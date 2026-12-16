@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#17332f;background:#f3f7f6}
+    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:22px}
+    header{background:#0f766e;color:white;padding:22px;border-radius:18px;margin-bottom:20px}
+    h1{font-size:24px;margin:0 0 6px}p{margin:5px 0}.muted{color:#647b76}
+    .card{background:white;border:1px solid #dce8e5;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #153d3510}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:11px;border:1px solid #cbdad6;border-radius:9px;font:inherit;background:white}
+    textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}
+    button{border:0;background:#0f766e;color:white;padding:11px 17px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+    button.secondary{background:#e6f2ef;color:#0f5f57}button:disabled{opacity:.6;cursor:wait}
+    .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .hidden{display:none!important}.msg{padding:10px;border-radius:9px;margin:10px 0;background:#edf7f3}
+    .error{background:#fff0ed;color:#9c2f20}.success{background:#e8f7ed;color:#17663a}
+    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #e5eeeb;font-size:14px}th{background:#f3f8f6}
+    .actions{display:flex;gap:7px}.small{font-size:12px}.status{font-weight:700;color:#0f766e}
+    @media(max-width:650px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}h1{font-size:20px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>BISMILLAH COMPUTER</h1><p>Student Registration Management</p><p class="small">শিক্ষার্থী ভর্তি ও তথ্য ব্যবস্থাপনা</p></header>
+
+  <section id="loginPanel" class="card">
+    <h2>Admin Login</h2>
+    <p class="muted">শুধুমাত্র অনুমোদিত Admin প্রবেশ করতে পারবেন।</p>
+    <form id="loginForm">
+      <label for="password">Admin Password</label>
+      <input id="password" type="password" required autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
+      <p><button id="loginBtn" type="submit">Login করুন</button></p>
+    </form>
+    <div id="loginMsg" aria-live="polite"></div>
+  </section>
+
+  <main id="appPanel" class="hidden">
+    <div class="bar"><div><h2>Admin Dashboard</h2><p class="muted">নতুন শিক্ষার্থী ভর্তি ও পুরোনো তথ্য ব্যবস্থাপনা</p></div><button class="secondary" id="logoutBtn">Logout</button></div>
+    <section class="card">
+      <h2 id="formTitle">নতুন Student Registration</h2>
+      <form id="studentForm" class="grid">
+        <input id="editId" type="hidden">
+        <div><label for="name">শিক্ষার্থীর নাম *</label><input id="name" maxlength="100" required></div>
+        <div><label for="guardian">পিতা/অভিভাবকের নাম</label><input id="guardian" maxlength="100"></div>
+        <div><label for="phone">মোবাইল নম্বর *</label><input id="phone" maxlength="30" required inputmode="tel"></div>
+        <div><label for="education">শিক্ষাগত যোগ্যতা</label><input id="education" maxlength="100"></div>
+        <div><label for="course">কোর্স *</label><select id="course" required><option value="">কোর্স নির্বাচন করুন</option><option>Basic Computer</option><option>Office Application</option><option>Basic Computer & Office Application</option><option>AI Productivity Tools</option><option>Other</option></select></div>
+        <div><label for="duration">কোর্সের মেয়াদ</label><input id="duration" placeholder="যেমন: ৩ মাস" maxlength="50"></div>
+        <div class="full"><label for="address">ঠিকানা</label><input id="address" maxlength="300"></div>
+        <div class="full"><label for="notes">অতিরিক্ত নোট</label><textarea id="notes" maxlength="500"></textarea></div>
+        <div id="statusWrap" class="hidden"><label for="status">ভর্তির অবস্থা</label><select id="status"><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
+        <div class="full bar"><button id="saveBtn" type="submit">Registration সংরক্ষণ করুন</button><button type="button" class="secondary hidden" id="cancelEdit">Edit বাতিল</button></div>
+      </form>
+      <div id="formMsg" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <div class="bar"><h2>শিক্ষার্থী তালিকা</h2><input id="search" style="max-width:300px" placeholder="নাম / ID / মোবাইল দিয়ে খুঁজুন"></div>
+      <div class="table-wrap"><table><thead><tr><th>Registration ID</th><th>নাম</th><th>মোবাইল</th><th>কোর্স</th><th>অবস্থা</th><th>কাজ</th></tr></thead><tbody id="studentRows"><tr><td colspan="6">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+      <p class="small muted">সর্বশেষ ৫০০টি Registration দেখানো হবে।</p>
+    </section>
+  </main>
+</div>
+<script>
+let sessionToken = "";
+let students = [];
+const $ = id => document.getElementById(id);
+function message(id,text,type){$(id).className="msg "+(type||"");$(id).textContent=text;}
+function callServer(fn,args,onSuccess,onError){
+  google.script.run.withSuccessHandler(onSuccess).withFailureHandler(err=>onError(err.message||String(err)))[fn](...args);
+}
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();$("loginBtn").disabled=true;
+  callServer("login",[$("password").value],result=>{
+    sessionToken=result.token;$("password").value="";$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("loginBtn").disabled=false;loadStudents();
+  },err=>{message("loginMsg",err,"error");$("loginBtn").disabled=false;});
+});
+$("logoutBtn").addEventListener("click",()=>{
+  const token=sessionToken;sessionToken="";$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");
+  callServer("logout",[token],()=>{},()=>{});
+});
+function formData(){return {name:$("name").value,guardian:$("guardian").value,phone:$("phone").value,education:$("education").value,course:$("course").value,duration:$("duration").value,address:$("address").value,notes:$("notes").value,status:$("status").value};}
+$("studentForm").addEventListener("submit",e=>{
+  e.preventDefault();$("saveBtn").disabled=true;
+  const id=$("editId").value, data=formData();
+  const fn=id?"updateStudent":"createStudent", args=id?[sessionToken,id,data]:[sessionToken,data];
+  callServer(fn,args,result=>{
+    message("formMsg",id?"তথ্য সংশোধন করা হয়েছে।":"Registration সম্পন্ন। ID: "+result.registrationId,"success");
+    resetForm();loadStudents();$("saveBtn").disabled=false;
+  },err=>{message("formMsg",err,"error");$("saveBtn").disabled=false;});
+});
+function resetForm(){$("studentForm").reset();$("editId").value="";$("formTitle").textContent="নতুন Student Registration";$("saveBtn").textContent="Registration সংরক্ষণ করুন";$("cancelEdit").classList.add("hidden");$("statusWrap").classList.add("hidden");}
+$("cancelEdit").addEventListener("click",resetForm);
+function loadStudents(){callServer("listStudents",[sessionToken,$("search").value],rows=>{students=rows;renderRows();},err=>message("formMsg",err,"error"));}
+$("search").addEventListener("input",loadStudents);
+function cell(text){const td=document.createElement("td");td.textContent=text||"—";return td;}
+function renderRows(){
+ const body=$("studentRows");body.replaceChildren();
+ if(!students.length){const tr=document.createElement("tr"),td=cell("কোনো শিক্ষার্থী পাওয়া যায়নি");td.colSpan=6;tr.append(td);body.append(tr);return;}
+ students.forEach(s=>{
+  const tr=document.createElement("tr");tr.append(cell(s.id),cell(s.name),cell(s.phone),cell(s.course),cell(s.status));
+  const td=document.createElement("td"),btn=document.createElement("button");btn.textContent="Edit";btn.className="secondary";btn.type="button";btn.addEventListener("click",()=>editStudent(s));td.append(btn);tr.append(td);body.append(tr);
+ });
+}
+function editStudent(s){
+ $("editId").value=s.id;$("name").value=s.name;$("guardian").value=s.guardian;$("phone").value=s.phone;$("education").value=s.education;$("course").value=s.course;$("duration").value=s.duration;$("address").value=s.address;$("notes").value=s.notes;$("status").value=s.status||"Pending";
+ $("formTitle").textContent="Student তথ্য সংশোধন";$("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";$("cancelEdit").classList.remove("hidden");$("statusWrap").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
