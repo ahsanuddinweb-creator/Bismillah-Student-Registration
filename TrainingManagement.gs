@@ -75,7 +75,8 @@ function setupTrainingManagement_() {
       ["MAIN_WEEKLY_WEIGHT",20,"সাপ্তাহিক পরীক্ষার ওজন"],
       ["MAIN_MONTHLY_WEIGHT",30,"মাসিক পরীক্ষার ওজন"],
       ["MAIN_FINAL_WEIGHT",40,"ফাইনাল পরীক্ষার ওজন"],
-      ["AI_OPTIONAL_MAX",100,"ঐচ্ছিক AI ফলাফল; মূল ফলাফলে যোগ হবে না"]
+      ["AI_OPTIONAL_MAX",100,"ঐচ্ছিক AI ফলাফল; মূল ফলাফলে যোগ হবে না"],
+      ["MONTHLY_EXAM_COUNT",3,"প্রতি মাসে একটি করে মোট ৩টি মাসিক পরীক্ষা"]
     ]);
   }
 
@@ -206,7 +207,7 @@ function refreshTrainingResults_() {
   const out=students.map(s=>{
     const a=attendance.filter(r=>String(r[1])===s.id && String(r[3])==="MAIN");
     const attended=a.reduce((sum,r)=>sum+(r[4]==="Present"?1:r[4]==="Late"?0.5:0),0);
-    const attendanceMark=a.length?attended/a.length*10:0;
+    const attendanceMark=attended/90*10;
     const w=weekly.filter(r=>String(r[1])===s.id);
     const m=monthly.filter(r=>String(r[1])===s.id);
     const f=finals.filter(r=>String(r[1])===s.id);
@@ -219,14 +220,17 @@ function refreshTrainingResults_() {
     const ai=aiRows.find(r=>String(r[0])===s.id);
     const aiPart=ai?String(ai[1]):"Not Participated";
     const aiAtt=attendance.filter(r=>String(r[1])===s.id && String(r[3])==="AI");
-    const aiAttendance=aiPart==="Not Interested"||aiPart==="Not Participated"?0:(aiAtt.length?aiAtt.reduce((sum,r)=>sum+(r[4]==="Present"?1:r[4]==="Late"?0.5:0),0)/aiAtt.length*10:0);
+    const aiAttendance=aiPart==="Not Interested"||aiPart==="Not Participated"?0:aiAtt.reduce((sum,r)=>sum+(r[4]==="Present"?1:r[4]==="Late"?0.5:0),0)/30*10;
     const aiExamRows=read(ss.getSheetByName(TRAINING.sheets.aiExams)).filter(r=>String(r[1])===s.id);
     const aiPractical=weightedComponent_(aiExamRows,"Practical Task",30);
     const aiAssignment=weightedComponent_(aiExamRows,"Assignment",20);
     const aiProject=weightedComponent_(aiExamRows,"AI Project",30);
     const aiFinal=weightedComponent_(aiExamRows,"Final AI Assessment",10);
     const aiTotal=aiPart==="Not Interested"||aiPart==="Not Participated"?0:aiAttendance+aiPractical+aiAssignment+aiProject+aiFinal;
-    const mainResult=(w.length && m.length && f.length && a.length && total>=passMark)?"Pass":(a.length||w.length||m.length||f.length?"Fail":"Not Started");
+    const requiredWeekly=Number.isFinite(setting.WEEKLY_EXAM_COUNT)?setting.WEEKLY_EXAM_COUNT:12;
+    const requiredMonthly=Number.isFinite(setting.MONTHLY_EXAM_COUNT)?setting.MONTHLY_EXAM_COUNT:3;
+    const complete=a.length>=90 && w.length>=requiredWeekly && m.length>=requiredMonthly && f.length>0;
+    const mainResult=complete?(total>=passMark?"Pass":"Fail"):(a.length||w.length||m.length||f.length?"In Progress":"Not Started");
     return [s.id,s.name,round2_(attendanceMark),round2_(weeklyMark),round2_(monthlyMark),round2_(finalMark),round2_(total),round2_(total)+"%",gradeFor_(total),mainResult,aiPart,round2_(aiAttendance),round2_(aiPractical),round2_(aiAssignment),round2_(aiProject),round2_(aiFinal),aiPart==="Not Interested"||aiPart==="Not Participated"?"":round2_(aiTotal),aiPart==="Not Interested"||aiPart==="Not Participated"?"":gradeFor_(aiTotal),new Date()];
   });
   if(resultSh.getLastRow()>1) resultSh.getRange(2,1,resultSh.getLastRow()-1,TRAINING.resultHeaders.length).clearContent();
