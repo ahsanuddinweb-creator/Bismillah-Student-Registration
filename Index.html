@@ -5,32 +5,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    :root{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#17332f;background:#f3f7f6}
-    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:22px}
-    header{background:#0f766e;color:white;padding:22px;border-radius:18px;margin-bottom:20px}
-    h1{font-size:24px;margin:0 0 6px}p{margin:5px 0}.muted{color:#647b76}
-    .card{background:white;border:1px solid #dce8e5;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #153d3510}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
-    input,select,textarea{width:100%;padding:11px;border:1px solid #cbdad6;border-radius:9px;font:inherit;background:white}
-    textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}
-    button{border:0;background:#0f766e;color:white;padding:11px 17px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
-    button.secondary{background:#e6f2ef;color:#0f5f57}button:disabled{opacity:.6;cursor:wait}
-    .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-    .hidden{display:none!important}.msg{padding:10px;border-radius:9px;margin:10px 0;background:#edf7f3}
-    .error{background:#fff0ed;color:#9c2f20}.success{background:#e8f7ed;color:#17663a}
-    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px}
-    th,td{text-align:left;padding:10px;border-bottom:1px solid #e5eeeb;font-size:14px}th{background:#f3f8f6}
-    .actions{display:flex;gap:7px}.small{font-size:12px}.status{font-weight:700;color:#0f766e}
-    @media(max-width:650px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}h1{font-size:20px}}
+    :root{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#173b36;background:#f2f7f6;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#dcefeb 0,transparent 30%),#f4f8f7;min-height:100vh}
+    .wrap{max-width:1160px;margin:0 auto;padding:28px 22px 54px}
+    header{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,#064e48,#0f766e 58%,#159487);color:#fff;padding:30px 34px;border-radius:24px;margin-bottom:26px;box-shadow:0 16px 38px #0b625522}
+    header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff28;border-radius:50%;right:-65px;top:-120px;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff09}
+    .brand{position:relative;z-index:1}.brand-mark{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:23px;font-weight:800;margin-bottom:13px;border:1px solid #ffffff35}
+    h1{font-size:clamp(22px,3vw,30px);letter-spacing:.2px;margin:0 0 6px;font-weight:800}header p{margin:5px 0;color:#e0f4f0}.small{font-size:12px}.header-tag{position:relative;z-index:1;border:1px solid #ffffff42;background:#ffffff15;padding:10px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+    h2{font-size:21px;margin:0 0 8px;color:#143f39}.muted{color:#718580}.card{background:#fff;border:1px solid #dce9e6;border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #153d3509}
+    .bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.intro{margin-bottom:20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#0f766e;text-transform:uppercase;margin:0 0 7px}
+    .section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:22px}.section-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e4f4f0;color:#0f766e;font-size:20px}.section-head p{margin:4px 0 0;color:#748781;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#294c46}
+    input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d4e1dd;border-radius:11px;font:inherit;font-size:14px;background:#fbfdfc;color:#183d37;outline:none;transition:border-color .18s,box-shadow .18s,background .18s}
+    input::placeholder,textarea::placeholder{color:#9aaba6}input:focus,select:focus,textarea:focus{border-color:#0f8a7d;box-shadow:0 0 0 4px #0f766e17;background:#fff}
+    textarea{min-height:105px;resize:vertical}.full{grid-column:1/-1}
+    button{border:0;background:linear-gradient(120deg,#0f766e,#0b625b);color:white;padding:12px 19px;border-radius:11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 5px 12px #0f766e20;transition:transform .15s,box-shadow .15s}
+    button:hover{transform:translateY(-1px);box-shadow:0 8px 17px #0f766e2b}button:disabled{opacity:.6;cursor:wait;transform:none}button.secondary{background:#e9f4f1;color:#0b625b;box-shadow:none}button.secondary:hover{background:#dcefe9}
+    .hidden{display:none!important}.msg{padding:13px 15px;border-radius:11px;margin:14px 0 0;background:#edf7f3;font-size:14px;line-height:1.6}.error{background:#fff0ed;color:#9c2f20}.success{background:#e8f7ed;color:#17663a}
+    .table-wrap{overflow:auto;border:1px solid #e5eeeb;border-radius:13px}table{border-collapse:collapse;width:100%;min-width:700px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #e8efed;font-size:13px}th{background:#f2f8f6;color:#42645d;font-size:12px;white-space:nowrap}tbody tr:hover{background:#f8fbfa}tbody tr:last-child td{border-bottom:0}
+    .actions{display:flex;gap:7px}.status{font-weight:700;color:#0f766e}.search{max-width:320px}.form-actions{padding-top:6px;border-top:1px solid #edf2f0;margin-top:4px}
+    #loginPanel{max-width:490px;margin:55px auto;padding:32px}.login-mark{width:54px;height:54px;border-radius:17px;background:#e5f4f0;color:#0f766e;display:grid;place-items:center;font-size:24px;margin-bottom:18px}#loginForm{margin-top:22px}#loginForm button{width:100%;margin-top:8px}
+    @media(max-width:680px){.wrap{padding:14px 12px 35px}header{padding:23px 20px;border-radius:19px;min-height:145px}.header-tag{display:none}.card{padding:19px 16px;border-radius:17px}.grid{grid-template-columns:1fr;gap:15px}.full{grid-column:auto}h2{font-size:19px}.section-head{margin-bottom:18px}.bar>.search{max-width:none;width:100%}#loginPanel{margin:28px auto;padding:25px 20px}}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>BISMILLAH COMPUTER</h1><p>Student Registration Management</p><p class="small">শিক্ষার্থী ভর্তি ও তথ্য ব্যবস্থাপনা</p></header>
+  <header><div class="brand"><div class="brand-mark">BC</div><h1>BISMILLAH COMPUTER</h1><p>Student Registration Management</p><p class="small">শিক্ষার্থী ভর্তি ও তথ্য ব্যবস্থাপনা</p></div><div class="header-tag">শুধুমাত্র Admin ব্যবহারের জন্য</div></header>
 
   <section id="loginPanel" class="card">
-    <h2>Admin Login</h2>
+    <div class="login-mark">🔐</div><p class="eyebrow">SECURE ACCESS</p><h2>Admin Login</h2>
     <p class="muted">শুধুমাত্র অনুমোদিত Admin প্রবেশ করতে পারবেন।</p>
     <form id="loginForm">
       <label for="password">Admin Password</label>
@@ -41,9 +45,9 @@
   </section>
 
   <main id="appPanel" class="hidden">
-    <div class="bar"><div><h2>Admin Dashboard</h2><p class="muted">নতুন শিক্ষার্থী ভর্তি ও পুরোনো তথ্য ব্যবস্থাপনা</p></div><button class="secondary" id="logoutBtn">Logout</button></div>
+    <div class="bar intro"><div><p class="eyebrow">MANAGEMENT PANEL</p><h2>Admin Dashboard</h2><p class="muted">নতুন শিক্ষার্থী ভর্তি ও পুরোনো তথ্য ব্যবস্থাপনা</p></div><button class="secondary" id="logoutBtn">Logout ↗</button></div>
     <section class="card">
-      <h2 id="formTitle">নতুন Student Registration</h2>
+      <div class="section-head"><div class="section-icon">＋</div><div><p class="eyebrow">STUDENT ENTRY</p><h2 id="formTitle">নতুন Student Registration</h2><p>শিক্ষার্থীর সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন। (*) চিহ্নিত ঘরগুলো আবশ্যক।</p></div></div>
       <form id="studentForm" class="grid">
         <input id="editId" type="hidden">
         <div><label for="name">শিক্ষার্থীর নাম *</label><input id="name" maxlength="100" required></div>
@@ -55,12 +59,12 @@
         <div class="full"><label for="address">ঠিকানা</label><input id="address" maxlength="300"></div>
         <div class="full"><label for="notes">অতিরিক্ত নোট</label><textarea id="notes" maxlength="500"></textarea></div>
         <div id="statusWrap" class="hidden"><label for="status">ভর্তির অবস্থা</label><select id="status"><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
-        <div class="full bar"><button id="saveBtn" type="submit">Registration সংরক্ষণ করুন</button><button type="button" class="secondary hidden" id="cancelEdit">Edit বাতিল</button></div>
+        <div class="full bar form-actions"><button id="saveBtn" type="submit">✓ Registration সংরক্ষণ করুন</button><button type="button" class="secondary hidden" id="cancelEdit">Edit বাতিল</button></div>
       </form>
       <div id="formMsg" aria-live="polite"></div>
     </section>
     <section class="card">
-      <div class="bar"><h2>শিক্ষার্থী তালিকা</h2><input id="search" style="max-width:300px" placeholder="নাম / ID / মোবাইল দিয়ে খুঁজুন"></div>
+      <div class="section-head"><div class="section-icon">☷</div><div><p class="eyebrow">STUDENT RECORDS</p><h2>শিক্ষার্থী তালিকা</h2><p>নাম, Registration ID অথবা মোবাইল নম্বর দিয়ে খুঁজুন।</p></div></div><div class="bar" style="margin-bottom:15px"><input class="search" id="search" placeholder="⌕  নাম / ID / মোবাইল দিয়ে খুঁজুন"></div>
       <div class="table-wrap"><table><thead><tr><th>Registration ID</th><th>নাম</th><th>মোবাইল</th><th>কোর্স</th><th>অবস্থা</th><th>কাজ</th></tr></thead><tbody id="studentRows"><tr><td colspan="6">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
       <p class="small muted">সর্বশেষ ৫০০টি Registration দেখানো হবে।</p>
     </section>
