@@ -250,3 +250,11 @@ function getTrainingStudents(token) {
   requireAdmin_(token);
   return trainingStudentIds_();
 }
+
+
+function getTrainingResults(token) {
+  requireAdmin_(token);
+  const sh=trainingDb_().getSheetByName(TRAINING.sheets.results);
+  if(sh.getLastRow()<2) return [];
+  return sh.getRange(2,1,sh.getLastRow()-1,TRAINING.resultHeaders.length).getDisplayValues();
+}
