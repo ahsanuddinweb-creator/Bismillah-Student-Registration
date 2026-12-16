@@ -140,21 +140,28 @@ function escapeHtml(value){
 }
 function printRegistration(s){
  const date=new Date().toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
- const fields=[["শিক্ষার্থীর পূর্ণ নাম",s.name],["জন্ম তারিখ",s.dob],["লিঙ্গ",s.gender],["জন্ম নিবন্ধন নম্বর",s.birthRegNo],["জাতীয়তা",s.nationality],["ই-মেইল",s.email],["পিতার/অভিভাবকের নাম",s.guardian],["মাতার নাম",s.mother],["শিক্ষার্থীর মোবাইল",s.phone],["অভিভাবকের মোবাইল",s.guardianPhone],["শিক্ষাগত যোগ্যতা",s.education],["পেশা",s.occupation],["বর্তমান ঠিকানা",s.address],["স্থায়ী ঠিকানা",s.permanentAddress],["কোর্সের নাম",s.course],["কোর্সের মেয়াদ",s.duration],["ভর্তির তারিখ",s.admissionDate],["জরুরি যোগাযোগ",s.emergencyPhone],["অতিরিক্ত নোট",s.notes]];
- const rows=fields.map(x=>"<tr><th>"+escapeHtml(x[0])+"</th><td>"+escapeHtml(x[1])+"</td></tr>").join("");
+ const fields=[["শিক্ষার্থীর পূর্ণ নাম",s.name],["জন্ম তারিখ",s.dob],["লিঙ্গ",s.gender],["জন্ম নিবন্ধন নম্বর",s.birthRegNo],["জাতীয়তা",s.nationality],["ই-মেইল",s.email],["পিতার/অভিভাবকের নাম",s.guardian],["মাতার নাম",s.mother],["শিক্ষার্থীর মোবাইল",s.phone],["অভিভাবকের মোবাইল",s.guardianPhone],["শিক্ষাগত যোগ্যতা",s.education],["পেশা",s.occupation],["কোর্সের নাম",s.course],["কোর্সের মেয়াদ",s.duration],["ভর্তির তারিখ",s.admissionDate],["জরুরি যোগাযোগ",s.emergencyPhone]];
+ const rows=[];
+ for(let i=0;i<fields.length;i+=2){
+  const a=fields[i],b=fields[i+1];
+  rows.push("<tr><th>"+escapeHtml(a[0])+"</th><td>"+escapeHtml(a[1])+"</td>"+(b?"<th>"+escapeHtml(b[0])+"</th><td>"+escapeHtml(b[1])+"</td>":"<th></th><td></td>")+"</tr>");
+ }
  const w=window.open("","_blank","width=850,height=900");
  if(!w){message("formMsg","প্রিন্ট উইন্ডো ব্লক হয়েছে। Browser-এর pop-up অনুমতি দিন।","error");return;}
  const html='<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Student Registration Form</title><style>'+
- '*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#183b36;margin:0;padding:28px;background:#fff}.sheet{max-width:760px;margin:auto;border:2px solid #0f766e;padding:26px 30px}'+
- '.head{text-align:center;border-bottom:2px solid #0f766e;padding-bottom:15px;margin-bottom:18px}.brand{font-size:25px;font-weight:800;color:#075e56}.sub{font-size:13px;margin:5px 0}h2{font-size:20px;margin:16px 0 8px;color:#075e56}'+
- '.meta{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#eef7f4;padding:12px 14px;margin:16px 0}.id{font-size:17px;font-weight:800;color:#075e56;word-break:break-word}table{width:100%;border-collapse:collapse;margin-top:12px}'+
- 'th,td{border:1px solid #cbdcd7;padding:11px 12px;text-align:left;font-size:14px;vertical-align:top}th{width:34%;background:#f2f8f6;color:#31564e}.note{font-size:12px;color:#526b64;line-height:1.7;margin-top:18px}'+
- '.sign{display:flex;justify-content:space-between;margin-top:58px;gap:35px}.sign div{width:42%;border-top:1px solid #455b55;text-align:center;padding-top:8px;font-size:13px}.footer{text-align:center;font-size:11px;color:#60766f;border-top:1px dashed #b7cbc4;margin-top:24px;padding-top:12px}'+
- '@page{size:A4;margin:14mm}@media print{body{padding:0}.sheet{border:1.5px solid #0f766e}}</style></head><body><main class="sheet">'+
+ '*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#183b36;font-family:Arial,"Noto Sans Bengali",sans-serif}.sheet{width:100%;max-width:190mm;margin:0 auto;padding:5mm 6mm;border:1.5px solid #0f766e}'+
+ '.head{text-align:center;border-bottom:2px solid #0f766e;padding:0 0 7px;margin-bottom:8px}.brand{font-size:19px;font-weight:800;letter-spacing:.5px;color:#075e56}.sub{font-size:9px;margin:3px 0;color:#45645c}h2{font-size:15px;text-align:center;margin:7px 0;color:#075e56}'+
+ '.meta{display:flex;justify-content:space-between;align-items:center;background:#eef7f4;border:1px solid #d5e8e1;padding:6px 9px;margin:7px 0}.meta small{display:block;font-size:8px;color:#56716a;margin-bottom:2px}.id{font-size:13px;font-weight:800;color:#075e56}.date{font-size:10px;font-weight:700}'+
+ 'table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:5px}th,td{border:1px solid #cbdcd7;padding:5px 6px;text-align:left;font-size:9px;line-height:1.25;vertical-align:middle;overflow-wrap:anywhere}th{width:19%;background:#f2f8f6;color:#31564e;font-weight:700}td{width:31%;font-weight:500}.wide th{width:19%}.wide td{width:81%}'+
+ '.note{font-size:8.5px;color:#526b64;line-height:1.45;margin:9px 0 0}.sign{display:flex;justify-content:space-between;margin:29px 8px 0;gap:35px}.sign div{width:39%;border-top:1px solid #455b55;text-align:center;padding-top:4px;font-size:9px}.footer{text-align:center;font-size:8px;color:#60766f;border-top:1px dashed #b7cbc4;margin-top:10px;padding-top:5px}'+
+ '@page{size:A4 portrait;margin:8mm}@media print{html,body{width:100%;height:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{width:100%;max-width:none;margin:0;padding:4mm 5mm;border:1.2px solid #0f766e;break-inside:avoid}.sign{margin-top:25px}}'+
+ '</style></head><body><main class="sheet">'+
  '<header class="head"><div class="brand">BISMILLAH COMPUTER</div><div class="sub">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal</div><div class="sub">মোবাইল: 01730-169444</div></header>'+
- '<h2 style="text-align:center">শিক্ষার্থী ভর্তি / Registration Form</h2><div class="meta"><div><div style="font-size:11px;color:#56716a">REGISTRATION NUMBER</div><div class="id">'+escapeHtml(s.id)+'</div></div><div style="text-align:right"><div style="font-size:11px;color:#56716a">তারিখ</div><strong>'+escapeHtml(date)+'</strong></div></div>'+
- '<table><tbody>'+rows+'</tbody></table><p class="note">ঘোষণা: উপরে প্রদত্ত তথ্য আমার জানা মতে সঠিক। প্রতিষ্ঠানের নিয়ম-কানুন মেনে চলতে সম্মত আছি। ভর্তি সংক্রান্ত প্রয়োজনে Registration Number উল্লেখ করতে হবে।</p>'+
- '<div class="sign"><div>শিক্ষার্থীর স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর ও সিল</div></div><div class="footer">BISMILLAH COMPUTER · Student Registration Record · সংরক্ষণের জন্য প্রিন্ট কপি</div></main>'+
+ '<h2>শিক্ষার্থী ভর্তি / REGISTRATION FORM</h2><div class="meta"><div><small>REGISTRATION NUMBER</small><div class="id">'+escapeHtml(s.id)+'</div></div><div style="text-align:right"><small>তারিখ</small><div class="date">'+escapeHtml(date)+'</div></div></div>'+
+ '<table><tbody>'+rows.join("")+'</tbody></table>'+
+ '<table style="margin-top:5px"><tbody><tr class="wide"><th>বর্তমান ঠিকানা</th><td>'+escapeHtml(s.address)+'</td></tr><tr class="wide"><th>স্থায়ী ঠিকানা</th><td>'+escapeHtml(s.permanentAddress)+'</td></tr><tr class="wide"><th>অতিরিক্ত নোট</th><td>'+escapeHtml(s.notes)+'</td></tr></tbody></table>'+
+ '<p class="note">ঘোষণা: উপরে প্রদত্ত তথ্য আমার জানা মতে সঠিক। প্রতিষ্ঠানের নিয়ম-কানুন মেনে চলতে সম্মত আছি।</p>'+
+ '<div class="sign"><div>শিক্ষার্থীর স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর ও সিল</div></div><div class="footer">BISMILLAH COMPUTER · Student Registration Record</div></main>'+
  '<script>window.onload=function(){window.focus();window.print();};<\/script></body></html>';
  w.document.open();w.document.write(html);w.document.close();
 }
