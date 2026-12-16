@@ -29,4 +29,4 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginEr
 $('logoutBtn').addEventListener('click',async()=>{await api('/api/logout',{method:'POST',body:'{}'}).catch(()=>{});show('public');});
 $('studentForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const values=Object.fromEntries(new FormData(form));$('formMessage').textContent='সংরক্ষণ হচ্ছে…';try{const result=await api('/api/students',{method:'POST',body:JSON.stringify(values)});form.reset();$('formMessage').textContent='রেজিস্ট্রেশন সংরক্ষিত হয়েছে: '+result.student.id;await refresh();}catch(err){$('formMessage').textContent=err.message;}});
 $('search').addEventListener('input',renderRows);
-(async()=>{try{await api('/api/me');show('dashboard');await refresh();}catch{show('public');const admin = new URLSearchParams(location.search).get('admin');if(admin==='1')show('login');}})();
+(async()=>{try{await api('/api/me');show('dashboard');await refresh();}catch{show('public');const admin = location.pathname === '/admin' || new URLSearchParams(location.search).get('admin')==='1';if(admin)show('login');}})();
