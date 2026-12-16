@@ -11,6 +11,7 @@ const TRAINING = {
     monthly: "Monthly Exam",
     final: "Final Exam",
     ai: "AI Optional",
+    aiExams: "AI Exams",
     results: "Result Sheet",
     settings: "Settings",
     dashboard: "Dashboard"
@@ -44,6 +45,7 @@ function setupTrainingManagement_() {
     [TRAINING.sheets.monthly, TRAINING.examHeaders],
     [TRAINING.sheets.final, TRAINING.examHeaders],
     [TRAINING.sheets.ai, TRAINING.aiHeaders],
+    [TRAINING.sheets.aiExams, TRAINING.examHeaders],
     [TRAINING.sheets.results, TRAINING.resultHeaders],
     [TRAINING.sheets.settings, TRAINING.settingsHeaders],
     [TRAINING.sheets.dashboard, ["Metric","Value"]]
@@ -137,7 +139,7 @@ function recordTrainingExam(token, entry) {
     throw new Error("পরীক্ষার তথ্য ও নম্বর সঠিকভাবে দিন।");
   }
   if(!trainingStudentIds_().some(s=>s.id===id)) throw new Error("শিক্ষার্থী পাওয়া যায়নি।");
-  const sheetName=type==="WEEKLY"?TRAINING.sheets.weekly:type==="MONTHLY"?TRAINING.sheets.monthly:type==="FINAL"?TRAINING.sheets.final:TRAINING.sheets.ai;
+  const sheetName=type==="WEEKLY"?TRAINING.sheets.weekly:type==="MONTHLY"?TRAINING.sheets.monthly:type==="FINAL"?TRAINING.sheets.final:TRAINING.sheets.aiExams;
   trainingDb_().getSheetByName(sheetName).appendRow([date,id,type,name,component,full,obtained,clean_(entry.note,300),new Date()]);
   refreshTrainingResults_();
   return {success:true};
@@ -218,8 +220,7 @@ function refreshTrainingResults_() {
     const aiPart=ai?String(ai[1]):"Not Participated";
     const aiAtt=attendance.filter(r=>String(r[1])===s.id && String(r[3])==="AI");
     const aiAttendance=aiPart==="Not Interested"||aiPart==="Not Participated"?0:(aiAtt.length?aiAtt.reduce((sum,r)=>sum+(r[4]==="Present"?1:r[4]==="Late"?0.5:0),0)/aiAtt.length*10:0);
-    const aiExams=read(aiSh).filter(r=>String(r[1])===s.id); // AI exam attempts are recorded on AI Optional tab only if imported separately.
-    const aiExamRows=read(ss.getSheetByName(TRAINING.sheets.ai)).filter(r=>String(r[1])===s.id && String(r[2])==="AI");
+    const aiExamRows=read(ss.getSheetByName(TRAINING.sheets.aiExams)).filter(r=>String(r[1])===s.id);
     const aiPractical=weightedComponent_(aiExamRows,"Practical Task",30);
     const aiAssignment=weightedComponent_(aiExamRows,"Assignment",20);
     const aiProject=weightedComponent_(aiExamRows,"AI Project",30);
@@ -239,7 +240,7 @@ function getTrainingOverview(token) {
   const ss=trainingDb_();
   const students=trainingStudentIds_();
   const att=ss.getSheetByName(TRAINING.sheets.attendance);
-  const exams=[TRAINING.sheets.weekly,TRAINING.sheets.monthly,TRAINING.sheets.final].map(n=>ss.getSheetByName(n));
+  const exams=[TRAINING.sheets.weekly,TRAINING.sheets.monthly,TRAINING.sheets.final,TRAINING.sheets.aiExams].map(n=>ss.getSheetByName(n));
   const ai=ss.getSheetByName(TRAINING.sheets.ai);
   const count=sh=>Math.max(0,sh.getLastRow()-1);
   return {totalStudents:students.length,attendanceEntries:count(att),examEntries:exams.reduce((s,x)=>s+count(x),0),aiParticipants:ai.getLastRow()<2?0:ai.getRange(2,2,ai.getLastRow()-1,1).getDisplayValues().flat().filter(x=>x==="Enrolled"||x==="Completed").length};
