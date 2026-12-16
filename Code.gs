@@ -12,7 +12,10 @@ const CONFIG = {
   HEADERS: [
     "Registration ID", "Student Name", "Father/Guardian Name",
     "Phone", "Address", "Education", "Course", "Duration",
-    "Notes", "Status", "Created At", "Updated At"
+    "Notes", "Status", "Created At", "Updated At",
+    "Date of Birth", "Gender", "Birth Registration No", "Nationality",
+    "Email", "Mother Name", "Guardian Phone", "Occupation",
+    "Permanent Address", "Admission Date", "Emergency Phone"
   ],
   SESSION_SECONDS: 21600
 };
@@ -37,6 +40,13 @@ function setupSystem() {
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, CONFIG.HEADERS.length).setFontWeight("bold");
   }
+
+  // Add new columns safely; existing student records and columns remain unchanged.
+  const existingHeaders = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), CONFIG.HEADERS.length)).getDisplayValues()[0];
+  CONFIG.HEADERS.forEach((header, i) => {
+    if (existingHeaders[i] !== header) sheet.getRange(1, i + 1).setValue(header);
+  });
+  sheet.setFrozenRows(1);
 
   const adminPassword = props.getProperty("ADMIN_PASSWORD");
   Logger.log("Student database ready: " + ss.getUrl());
@@ -106,7 +116,13 @@ function createStudent(token, input) {
       id, studentName, clean_(input.guardian, 100), phone,
       clean_(input.address, 300), clean_(input.education, 100),
       course, clean_(input.duration, 50), clean_(input.notes, 500),
-      "Pending", now, now
+      "Pending", now, now,
+      clean_(input.dob, 20), clean_(input.gender, 30),
+      clean_(input.birthRegNo, 30), clean_(input.nationality, 50),
+      clean_(input.email, 120), clean_(input.mother, 100),
+      clean_(input.guardianPhone, 30), clean_(input.occupation, 80),
+      clean_(input.permanentAddress, 300), clean_(input.admissionDate, 20),
+      clean_(input.emergencyPhone, 30)
     ]);
     return { success: true, registrationId: id };
   } finally {
@@ -126,7 +142,7 @@ function listStudents(token, searchText) {
       id: String(row[0]), name: String(row[1]), guardian: String(row[2]),
       phone: String(row[3]), address: String(row[4]), education: String(row[5]),
       course: String(row[6]), duration: String(row[7]), notes: String(row[8]),
-      status: String(row[9])
+      status: String(row[9]), dob: String(row[12] || ""), gender: String(row[13] || ""), birthRegNo: String(row[14] || ""), nationality: String(row[15] || ""), email: String(row[16] || ""), mother: String(row[17] || ""), guardianPhone: String(row[18] || ""), occupation: String(row[19] || ""), permanentAddress: String(row[20] || ""), admissionDate: String(row[21] || ""), emergencyPhone: String(row[22] || "")
     }));
 }
 
@@ -157,6 +173,17 @@ function updateStudent(token, id, input) {
   old[8] = clean_(input.notes, 500);
   old[9] = clean_(input.status, 30) || "Pending";
   old[11] = new Date();
+  old[12] = clean_(input.dob, 20);
+  old[13] = clean_(input.gender, 30);
+  old[14] = clean_(input.birthRegNo, 30);
+  old[15] = clean_(input.nationality, 50);
+  old[16] = clean_(input.email, 120);
+  old[17] = clean_(input.mother, 100);
+  old[18] = clean_(input.guardianPhone, 30);
+  old[19] = clean_(input.occupation, 80);
+  old[20] = clean_(input.permanentAddress, 300);
+  old[21] = clean_(input.admissionDate, 20);
+  old[22] = clean_(input.emergencyPhone, 30);
   sheet.getRange(rowNumber, 1, 1, CONFIG.HEADERS.length).setValues([old]);
   return { success: true };
 }
