@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="BISMILLAH COMPUTER Student Management">
+  <title>Student Management | BISMILLAH COMPUTER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">BC</span><span><b>BISMILLAH COMPUTER</b><small>STUDENT MANAGEMENT</small></span></a>
+    <span class="secure"><i></i> নিরাপদ ব্যবস্থাপনা</span>
+  </header>
+  <main>
+    <section id="publicNotice" class="notice">
+      <div class="notice-icon">✦</div>
+      <p class="eyebrow">BISMILLAH COMPUTER · GOILA BAZAR</p>
+      <h1>শিক্ষার্থী ভর্তি ও রেজিস্ট্রেশন</h1>
+      <p>আমাদের সকল কোর্সে ভর্তি ও রেজিস্ট্রেশন সরাসরি প্রতিষ্ঠানে এসে সম্পন্ন করতে হবে। অনলাইনে শিক্ষার্থী নিজে রেজিস্ট্রেশন করতে পারবেন না।</p>
+      <a class="primary-link" href="https://wa.me/8801730169444" target="_blank" rel="noreferrer">যোগাযোগ করুন · 01730-169444</a>
+      <p class="address">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal</p>
+    </section>
+
+    <section id="loginView" class="panel login-panel" hidden>
+      <div class="panel-heading"><span class="eyebrow">ADMIN ACCESS</span><h2>অ্যাডমিন লগইন</h2><p>শুধুমাত্র অনুমোদিত কর্তৃপক্ষ প্রবেশ করতে পারবেন।</p></div>
+      <form id="loginForm">
+        <label>অ্যাডমিন পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড লিখুন"></label>
+        <button class="primary" type="submit">নিরাপদে প্রবেশ করুন</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome"><div><span class="eyebrow">ADMIN DASHBOARD</span><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>রেজিস্ট্রেশন, শিক্ষার্থী তালিকা ও তথ্য পরিচালনা করুন।</p></div><button id="logoutBtn" class="outline">লগআউট</button></div>
+      <div class="stats"><article><small>মোট শিক্ষার্থী</small><strong id="totalCount">০</strong></article><article><small>অপেক্ষমাণ</small><strong id="pendingCount">০</strong></article><article><small>সম্পন্ন</small><strong id="completedCount">০</strong></article></div>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-heading"><span class="eyebrow">NEW ADMISSION</span><h2>নতুন শিক্ষার্থী যোগ করুন</h2></div>
+          <form id="studentForm" class="student-form">
+            <label>শিক্ষার্থীর পূর্ণ নাম *<input name="name" required maxlength="100"></label>
+            <label>পিতা/অভিভাবকের নাম<input name="father" maxlength="100"></label>
+            <label>মোবাইল নম্বর *<input name="phone" required inputmode="tel" maxlength="20"></label>
+            <label>ঠিকানা<input name="address" maxlength="250"></label>
+            <label>শিক্ষাগত যোগ্যতা<input name="education" maxlength="100"></label>
+            <label>কোর্সের নাম *<input name="course" required maxlength="100"></label>
+            <label>কোর্সের মেয়াদ<input name="duration" placeholder="যেমন: ৩ মাস"></label>
+            <label>ভর্তির নোট<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+            <button class="primary" type="submit">রেজিস্ট্রেশন সংরক্ষণ করুন</button>
+            <p id="formMessage" role="status"></p>
+          </form>
+        </section>
+        <section class="panel students-panel">
+          <div class="panel-heading"><span class="eyebrow">STUDENT DIRECTORY</span><h2>শিক্ষার্থী তালিকা</h2></div>
+          <input id="search" class="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন…">
+          <div class="table-wrap"><table><thead><tr><th>রেজি. আইডি</th><th>নাম ও মোবাইল</th><th>কোর্স</th><th>স্ট্যাটাস</th></tr></thead><tbody id="studentRows"><tr><td colspan="4">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>BISMILLAH COMPUTER <span>আপনার দক্ষতা, আপনার ভবিষ্যৎ</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

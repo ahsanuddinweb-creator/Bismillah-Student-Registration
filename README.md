@@ -1,37 +1,43 @@
-# Bismillah Computer Student Registration
+# BISMILLAH COMPUTER — Student Management
 
-A separate, admin-only student registration system for BISMILLAH COMPUTER.
-This project is independent from the Certificate System and must use a new Google Spreadsheet.
+Bangla-first student administration app for BISMILLAH COMPUTER.
 
-## Features
-- Admin-only login
-- Register students and generate unique Registration IDs
-- Search, view and edit student records
-- Separate Google Sheet database created by setup
-- No public student application form
+## Architecture
+- Static frontend: `public/`
+- Backend: Netlify Functions in `netlify/functions/`
+- Database: existing private Google Spreadsheet through Google Sheets API
+- Certificate creation and verification remain in the separate Certificate System. This application does not issue certificates.
 
-## Deploy with Google Apps Script (free quotas apply)
-1. Open [Google Apps Script](https://script.google.com/) and create a **new standalone project** named "Bismillah Computer Student Registration".
-2. Copy `Code.gs` from this repository into the Apps Script editor.
-3. Add an HTML file named **Index** and copy `Index.html` into it.
-4. Run `setupSystem()` once and approve the requested Google permissions. This creates a new spreadsheet named **Bismillah Computer Student Database**. It does not access the Certificate System spreadsheet.
-5. Open **Project Settings → Script properties → Add script property**:
-   - Property: `ADMIN_PASSWORD`
-   - Value: set your chosen admin password privately.
-   Never commit the password to this public repository.
-6. Deploy → New deployment → Web app:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-7. Open the generated Web app URL. The login screen is for the admin only.
+## Public and admin access
+The public homepage only explains that admission must be completed in person. There is no public self-registration. Admin login is available at `/admin`. Protected API routes require a signed, HttpOnly session cookie. Never store admin credentials in browser code or localStorage.
 
-## Important security notes
-- Do not make the student spreadsheet public or share it with students.
-- Keep the Apps Script project and spreadsheet access limited to the owner.
-- The login session expires after 6 hours. Logging out invalidates the session token.
-- The public website/repository contains no student records and no password.
-- Use only necessary student details. Avoid collecting NID, birth certificate numbers, or other sensitive information unless legally necessary.
-- Apps Script and Sheets have free usage quotas and Google may enforce limits.
+## Netlify environment variables
+Set these in the new Netlify project, scoped to **Functions**:
+- `ADMIN_PASSWORD`: a strong private admin password.
+- `SESSION_SECRET`: a random secret of at least 32 characters.
+- `GOOGLE_SERVICE_ACCOUNT_EMAIL`: service-account email.
+- `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`: service-account PEM private key. Preserve newlines or use escaped `\\n`.
+- `STUDENT_SPREADSHEET_ID`: existing student database ID: `1uMuN5RsMD07JXdDuaqJ3aGeHTvAV3rDTLZBcwBFgz1E`.
 
-## Files
-- `Code.gs`: server-side Apps Script functions
-- `Index.html`: responsive admin dashboard
+Share the existing spreadsheet with the service-account email as Editor. Do not make the sheet public. Never commit credentials or put them in frontend code. Netlify Functions read secrets server-side only.
+
+## Existing student data
+The `Students` tab uses columns A:L:
+Registration ID, Student Name, Father/Guardian Name, Phone, Address, Education, Course, Duration, Notes, Status, Created At, Updated At.
+
+The app reads existing rows and appends new rows. Do not delete, clear, reorder, or overwrite existing records.
+
+## Local development
+Install dependencies with `npm install`, configure the environment variables in a local ignored `.env` file, then run `npx netlify dev`. Use test data during development.
+
+## Netlify setup
+Connect this repository to the separate Netlify project `bismillah-student-management` and use branch `feature/netlify-student-management` for preview review. Publish directory: `public`. Functions directory: `netlify/functions`. No production deployment is authorized by this branch.
+
+## Current implementation scope
+- Public in-person admission notice
+- Admin login with signed HttpOnly session
+- Admin student list and search
+- Add student with Registration ID format `BCSR-YYYYMMDD-XXXXXX`
+- Google Sheets server-side read/append API
+
+Student edit/status changes, full registration print form, attendance, exams, course plans and results are next implementation stages. Do not use the older Apps Script UI as the Netlify app.
